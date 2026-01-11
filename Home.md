@@ -74,6 +74,9 @@ The application is divided into several tabs, each grouping related settings. Th
 *   **Audio-only:**
     *   **Description:** If checked, only the audio track of the YouTube video will be downloaded and processed. If unchecked, the full video will be downloaded.
     *   **Recommendation:** For transcription purposes, downloading audio-only is usually sufficient and significantly faster, saving bandwidth and storage. Only uncheck if you specifically need the video file.
+*   **Manual yt-dlp updates (no Python):**
+    *   **Description:** Download the latest `yt-dlp.exe` and set Source to `EXE (custom or PATH)` in Settings.
+    *   **Usage:** Replace the exe when a new release is available; the app will use that file for downloads.
 
 ## 4. Global Settings
 
@@ -82,7 +85,9 @@ These settings apply broadly to the transcription process and are crucial for pe
 ### Model
 
 *   **Description:** Selects the Whisper model size to use for transcription. Larger models generally offer higher accuracy but require more computational resources (CPU/GPU and RAM/VRAM).
-*   **Options:** `tiny`, `base`, `small`, `medium`, `large`, `large-v2`, `large-v3`.
+*   **Options:** `tiny`, `base`, `small`, `medium`, `large`, `large-v2`, `large-v3`, `large-v3-turbo`.
+*   **Note:** `large-v3-turbo` uses a [community CTranslate2 conversion](https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo). The official OpenAI repo is Transformers format and is not directly supported by the downloader.
+*   **Note:** The app only recognizes CTranslate2 model folders (look for a `model.bin` file). You can set the Model Directory to either the parent `_models` folder or a specific model folder.
 *   **Recommendation:**
     *   **`tiny`, `base`:** Good for quick transcriptions or systems with limited resources (e.g., older CPUs, integrated graphics). Accuracy might be lower.
     *   **`small`, `medium`:** A good balance between speed and accuracy for most modern systems.
@@ -171,6 +176,12 @@ These settings provide more granular control over the Whisper model's behavior.
     *   **Acronyms/Jargon:** Introducing specific terms or acronyms that might not be in the model's vocabulary.
 *   **Usage:** Enter a short phrase or sentence.
 *   **Recommendation:** Use sparingly and precisely. An irrelevant or misleading prompt can degrade accuracy.
+
+### Extra CLI Args
+
+*   **Description:** Free-form command-line arguments passed directly to Faster Whisper XXL for advanced options not exposed in the UI. Located in the Paths and Overrides tab.
+*   **Usage:** Enter flags as you would on the command line (e.g., `--diarize --vad_clip_duration 30`). These are appended to the command and can override earlier settings.
+*   **Tip:** Run the Faster Whisper XXL executable with `--help` to see available flags.
 
 ### Word Timestamps
 
