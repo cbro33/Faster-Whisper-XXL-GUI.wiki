@@ -110,12 +110,13 @@ These settings apply broadly to the transcription process and are crucial for pe
 
 *   **Description:** Selects the Whisper model size to use for transcription. Larger models generally offer higher accuracy but require more computational resources (CPU/GPU and RAM/VRAM).
 *   **Options:** `tiny`, `base`, `small`, `medium`, `large`, `large-v2`, `large-v3`, `large-v3-turbo`.
-*   **Note:** `large-v3-turbo` uses a [community CTranslate2 conversion](https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo). The official OpenAI repo is Transformers format and is not directly supported by the downloader.
+*   **Note:** Built-in `large-v3-turbo` uses a [community CTranslate2 conversion](https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo).
+*   **Note:** The official OpenAI repo is Transformers format. You can still use it via **Manage Models** by downloading the repo and converting it to CTranslate2 (`model.bin`).
 *   **Note:** The app recognizes CTranslate2 model folders (look for a `model.bin` file). You can set the Model Directory to either the parent `_models` folder or a specific model folder.
 *   **Recommendation:**
     *   **`tiny`, `base`:** Good for quick transcriptions or systems with limited resources (e.g., older CPUs, integrated graphics). Accuracy might be lower.
     *   **`small`, `medium`:** A good balance between speed and accuracy for most modern systems.
-    *   **`large`, `large-v2`, `large-v3`:** Highest accuracy, but demand significant resources. Recommended for systems with dedicated GPUs (especially NVIDIA with CUDA) and ample VRAM (8GB+). `large-v3` is the latest and most accurate.
+    *   **`large`, `large-v2`, `large-v3`:** Highest accuracy, but demand significant resources. Recommended for systems with dedicated GPUs (especially NVIDIA with CUDA) and ample VRAM (8GB+). `large-v3` is the newest flagship and often the most accurate, but `large-v2` may be more stable on some content; if you see hallucinations, try `large-v2`.
 
 ### Model Manager (Custom Models)
 
